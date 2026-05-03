@@ -1,0 +1,29 @@
+Code for “A Measure-Theoretic Formulation of Behavioral Systems”
+
+Scalar polynomial SOS study
+  r=1: area=3.3303, moments=10, moment_matrix=4
+  r=2: area=3.0841, moments=35, moment_matrix=10
+  r=3: area=2.7152, moments=84, moment_matrix=20
+
+Nonlinear control study
+  J_SOS  = 3.8570
+  J_nl   = 3.8570
+  J_lin  = 4.2320
+  J_dist = 4.0932
+  Jensen gap = 0.2362
+
+Data-driven LTI validation
+  Hankel size = 12 x 75
+  Rank = 8
+  Median residual = 1.882807e-15
+  Degree-one residual = 2.088091e-16
+  Covariance residual = 7.598499e-16
+
+Generated outputs
+  figures/fig_scalar_sos.pdf
+  figures/fig_scalar_sos.png
+  figures/fig_lti_validation.pdf
+  figures/fig_lti_validation.png
+  results/scalar_sos_results.csv
+  results/nonlinear_control_results.csv
+  results/lti_validation_results.csv
