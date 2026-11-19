@@ -1,81 +1,47 @@
-# Code for “A Measure-Theoretic Formulation of Behavioral Systems”
+# A Measure-Theoretic Formulation of Behavioral Systems
 
-This repository contains code to reproduce the numerical studies in the paper
-“A Measure-Theoretic Formulation of Behavioral Systems” by Victor M. Preciado.
+Companion code by Victor M. Preciado for the three numerical studies in Section V of the original preprint. The examples cover moment relaxations, nonlinear control, and data-driven validation of the measure-level Fundamental Lemma.
 
-## Repository Contents
+[Preprint version used by this code](https://arxiv.org/abs/2605.01558v1) · [Latest preprint revision](https://arxiv.org/abs/2605.01558)
 
-- `scripts/`
-  - `run_all.py`: runs every numerical study and regenerates all tracked outputs.
-  - `scalar_polynomial_sos.py`: reproduces the scalar polynomial moment-SOS study.
-  - `nonlinear_control_sos.py`: reproduces the nonlinear-control numerical summary.
-  - `lti_hankel_validation.py`: reproduces the data-driven LTI validation study.
-- `src/behavioral_measures/`
-  - reusable utilities for moment relaxations, nonlinear dynamics, Hankel matrices,
-    LTI validation, and plotting.
-- `figures/`
-  - generated PDF/PNG figures for the scalar SOS and LTI validation studies.
-- `results/`
-  - CSV summaries and a consolidated `summary.txt` file with the key values used in
-    the manuscript.
+## Reproduce the studies
 
-## Installation
+From a terminal, clone the repository and create a Python virtual environment.
 
 ```bash
-python -m venv .venv
+git clone https://github.com/vmpreciado/behavioral-systems-measures.git
+cd behavioral-systems-measures
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-The scripts use CVXPY with the SCS solver for the moment-SOS relaxations and
-OSQP for the linearized MPC baseline.
-
-## Reproduction
-
-From the repository root, run:
-
-```bash
+python -m pip install -r requirements.txt
 python scripts/run_all.py
 ```
 
-This command regenerates:
+The runner executes all three studies and overwrites their generated files in `figures/` and `results/`. Compare the console output with the checked-in [summary](results/summary.txt). The scripts generate their inputs locally. CVXPY uses SCS for the moment relaxations and OSQP for the linearized MPC baseline.
 
-- `figures/fig_scalar_sos.pdf`
-- `figures/fig_scalar_sos.png`
-- `figures/fig_lti_validation.pdf`
-- `figures/fig_lti_validation.png`
-- `results/scalar_sos_results.csv`
-- `results/nonlinear_control_results.csv`
-- `results/lti_validation_results.csv`
-- `results/summary.txt`
+## Repository layout
 
-## Numerical Studies
+| Directory | Contents |
+| --- | --- |
+| [`scripts/`](scripts/) | Reproduction entry point and one script per study |
+| [`src/behavioral_measures/`](src/behavioral_measures/) | Shared numerical and plotting functions |
+| [`figures/`](figures/) | Generated figures in PDF and PNG |
+| [`results/`](results/) | Generated CSV files and consolidated summary |
 
-The repository reproduces the three studies discussed in the paper:
+## Find a study
 
-1. Scalar polynomial feasible-set / moment-SOS study:
-   nested projected feasible sets for relaxation orders `r = 1, 2, 3`.
-2. Nonlinear control via moment-SOS relaxation:
-   the deterministic moment-SOS cost, the linearized-MPC baseline, and a
-   fixed-seed Monte Carlo estimate for the distributional-initial-condition
-   variant reported in the manuscript.
-3. Data-driven LTI validation:
-   Hankel rank, trajectory residuals, degree-one residual, and covariance
-   identity residual for the measure-level Fundamental Lemma.
+Run an individual study with `python scripts/<script-name>.py`.
 
-## Expected Outputs
+| Preprint section | Script | Outputs |
+| --- | --- | --- |
+| V-A · Scalar polynomial feasible sets | [`scalar_polynomial_sos.py`](scripts/scalar_polynomial_sos.py) | [CSV](results/scalar_sos_results.csv) · [PDF](figures/fig_scalar_sos.pdf) |
+| V-B · Nonlinear control via moment-SOS | [`nonlinear_control_sos.py`](scripts/nonlinear_control_sos.py) | [CSV](results/nonlinear_control_results.csv) |
+| V-C · Data-driven LTI validation | [`lti_hankel_validation.py`](scripts/lti_hankel_validation.py) | [CSV](results/lti_validation_results.csv) · [PDF](figures/fig_lti_validation.pdf) |
 
-The regenerated results should be close to the manuscript values:
+The checked-in results report projected areas of approximately 3.3303, 3.0841, and 2.7152, nonlinear costs of 3.8570 (moment-SOS) and 4.2320 (linearized MPC), and Hankel rank 8. The checked-in distributional Monte Carlo estimate is 4.0932 with a Jensen gap of 0.2362. Section V-B of the preprint reports 4.0913 and 0.2343, respectively. Numerical results can vary with solver and library versions.
 
-- scalar projected areas near `3.3303`, `3.0841`, and `2.7152`,
-- nonlinear costs near `J_SOS = 3.8570`, `J_lin = 4.2320`,
-  `J_dist = 4.0913`, and Jensen gap `0.2343`,
-- LTI validation with Hankel rank `8`, degree-one residual around
-  `2.09e-16`, and covariance residual around `7.7e-16`.
+## Citation and license
 
-Small numerical differences are possible across platforms, solver versions, and
-BLAS/LAPACK backends.
+Victor M. Preciado. *A Measure-Theoretic Formulation of Behavioral Systems*. arXiv:2605.01558v1, 2026. [Preprint](https://arxiv.org/abs/2605.01558v1)
 
-## License
-
-This repository is released under the MIT License. See [LICENSE](LICENSE).
+The code is available under the [MIT License](LICENSE).
